@@ -1,27 +1,15 @@
-import { expect, Locator, Page } from "@playwright/test";
+import { expect, Page } from "@playwright/test";
+import { BasePage } from "../pages/BasePage";
 
-export class HomePage {
-  readonly page: Page;
-  readonly homeLink: Locator;
-  readonly productLink: Locator;
-  readonly cartLink: Locator;
-  readonly authLink: Locator;
-
+export class HomePage extends BasePage {
   constructor(page: Page) {
-    this.page = page;
-    this.homeLink = page.getByRole("link", { name: "Home" });
-    this.productLink = page.getByRole("link", { name: "Products" });
-    this.cartLink = page.getByRole("link", { name: "Cart" });
-    this.authLink = page.getByRole("link", { name: "Signup / Login" });
+    super(page);
   }
-  async openApplication() {
-    await this.page.goto("/");
-  }
-  async verifyHomePageTitle() {
+  async verifyPageTitle() {
     await expect(this.page).toHaveTitle(/Automation Exercise/);
   }
-  async verifyHomePageLoading() {
-    await expect(this.page).toHaveURL("https://automationexercise.com/");
-    await expect(this.homeLink).toBeVisible();
+
+  async verifyHomePageURL() {
+    await expect(this.page).toHaveURL("/");
   }
 }
